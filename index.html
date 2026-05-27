@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phạm Thanh Hà - Marketing Portfolio</title>
+    <meta name="description" content="Ghibli-inspired interactive portfolio of Phạm Thanh Hà - Marketing Intern. Explore my education, skills, experiences, and objective in a whimsical hand-drawn world.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=Satisfy&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Floating Soot Sprites (Susuwatari) Container -->
+    <div id="soot-sprites-container"></div>
+
+    <!-- Falling Petals Canvas/Overlay -->
+    <div class="falling-petals" id="petals-container"></div>
+
+    <!-- Cozy Audio Atmosphere Player -->
+    <div class="vintage-radio" id="vintage-radio" title="Click to play cozy Ghibli atmosphere music">
+        <div class="radio-body">
+            <div class="radio-handle"></div>
+            <div class="radio-antenna"></div>
+            <div class="radio-dial">
+                <div class="dial-knob" id="radio-knob"></div>
+            </div>
+            <div class="speaker-grill">
+                <span class="music-bar"></span>
+                <span class="music-bar"></span>
+                <span class="music-bar"></span>
+                <span class="music-bar"></span>
+            </div>
+            <button class="radio-play-btn" id="radio-play-btn" aria-label="Play background music">
+                <i class="fa-solid fa-play" id="play-icon"></i>
+            </button>
+        </div>
+        <div class="radio-tooltip">Bật nhạc ấm cúng nhé! 🎶</div>
+        <audio id="bg-music" loop preload="auto">
+            <!-- Cozy, royalty-free Ghibli-esque lofi piano loop -->
+            <source src="https://assets.codepen.io/4358584/An+Empty+Street.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Navigation Signpost -->
+    <nav class="navigation-signpost">
+        <div class="signpost-pole"></div>
+        <div class="sign-boards">
+            <a href="#hero" class="sign-board wooden-board board-1">Bầu Trời</a>
+            <a href="#about" class="sign-board wooden-board board-2">Mục Tiêu</a>
+            <a href="#education" class="sign-board wooden-board board-3">Học Vấn</a>
+            <a href="#experience" class="sign-board wooden-board board-4">Kinh Nghiệm</a>
+            <a href="#skills" class="sign-board wooden-board board-5">Kỹ Năng</a>
+            <a href="#contact" class="sign-board wooden-board board-6">Gửi Thư</a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="sky-background">
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+            <div class="cloud cloud-4"></div>
+        </div>
+
+        <div class="hero-container">
+            <div class="profile-card-wrapper">
+                <div class="leafy-frame">
+                    <img src="573615642_845536794822089_332863986380177186_n.jpg" alt="Phạm Thanh Hà Portrait" class="profile-image">
+                    <div class="frame-leaves">
+                        <span class="leaf leaf-a">🌱</span>
+                        <span class="leaf leaf-b">🌸</span>
+                        <span class="leaf leaf-c">🌿</span>
+                        <span class="leaf leaf-d">🌼</span>
+                    </div>
+                </div>
+                <div class="hero-intro-card">
+                    <span class="handwritten-tag">Xin chào! Mình là</span>
+                    <h1 class="my-name">Phạm Thanh Hà</h1>
+                    <h2 class="my-role">Marketing Intern</h2>
+                    <p class="hero-tagline">“Từng bước dệt nên những câu chuyện thương hiệu chạm đến trái tim.”</p>
+                    <div class="hero-cta">
+                        <a href="#about" class="ghibli-btn primary-btn">Khám phá Thế Giới <i class="fa-solid fa-arrow-down"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wave divider at bottom -->
+        <div class="grass-divider">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,42.4V0Z" class="shape-fill-sky"></path>
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,53.12,18.89,80.24,28.3,155.22,54.34,242,67.78,321.39,56.44Z" class="shape-fill-grass"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 2. Objectives (About Me) Section -->
+    <section id="about" class="about-section">
+        <div class="section-container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="ghibli-icon">📖</span> Mục Tiêu Nghề Nghiệp</h2>
+                <div class="sketch-line"></div>
+            </div>
+
+            <div class="storybook-wrapper">
+                <div class="storybook">
+                    <!-- Left page: Short-term -->
+                    <div class="story-page left-page">
+                        <div class="page-content">
+                            <div class="page-header">
+                                <span class="page-number font-handwritten">1</span>
+                                <i class="fa-solid fa-seedling icon-warm"></i>
+                            </div>
+                            <h3 class="goal-title">Mục tiêu Ngắn Hạn</h3>
+                            <p class="goal-text">
+                                Học hỏi tích lũy kiến thức thực tế và không ngừng nâng cao các kỹ năng chuyên môn trong lĩnh vực <strong>Marketing</strong>. 
+                            </p>
+                            <p class="goal-subtext">
+                                Khát khao được hòa mình vào môi trường chuyên nghiệp để áp dụng tư duy sáng tạo cùng kiến thức kinh doanh quốc tế vào các chiến dịch truyền thông ý nghĩa.
+                            </p>
+                            <div class="drawing-accent star-sparkles">✨ ☄️ ✨</div>
+                        </div>
+                    </div>
+
+                    <!-- Center spine -->
+                    <div class="book-spine"></div>
+
+                    <!-- Right page: Long-term -->
+                    <div class="story-page right-page">
+                        <div class="page-content">
+                            <div class="page-header">
+                                <i class="fa-solid fa-tree icon-warm"></i>
+                                <span class="page-number font-handwritten">2</span>
+                            </div>
+                            <h3 class="goal-title">Mục tiêu Dài Hạn</h3>
+                            <p class="goal-text">
+                                Trở thành một nhân viên chính thức vững vàng chuyên môn, đóng góp giá trị thực tiễn và đồng hành lâu dài cùng sự phát triển bền vững của doanh nghiệp.
+                            </p>
+                            <p class="goal-subtext">
+                                Hướng đến xây dựng những dự án mang lại giá trị nhân văn sâu sắc cho cộng đồng, kết nối trái tim khách hàng bằng sự chân thành.
+                            </p>
+                            <div class="drawing-accent cute-leaf">🌿</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Education Section -->
+    <section id="education" class="education-section">
+        <div class="section-container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="ghibli-icon">🚂</span> Hành Trình Học Vấn</h2>
+                <div class="sketch-line"></div>
+            </div>
+
+            <!-- Sea Railway Timeline Container (Spirited Away theme) -->
+            <div class="railway-timeline-container">
+                <div class="railway-track">
+                    <div class="railway-train" id="railway-train">
+                        <div class="train-cabin">
+                            <div class="train-window">🧑‍🎓</div>
+                            <div class="train-wheel"></div>
+                            <div class="train-wheel"></div>
+                            <div class="smoke-chimney">
+                                <span class="smoke-puff"></span>
+                                <span class="smoke-puff"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stations-grid">
+                    <!-- Station 1: High School -->
+                    <div class="station-node achieved" data-station="0">
+                        <div class="station-sign">THPT Việt Đức</div>
+                        <div class="station-dot"></div>
+                        <div class="station-card">
+                            <div class="card-arrow"></div>
+                            <span class="station-date">Tốt nghiệp</span>
+                            <h4>Kỳ thi Tốt nghiệp THPT</h4>
+                            <p class="score-tag">Đạt điểm số <strong>101/150</strong> trong kỳ thi THPT Quốc gia khối Kinh tế.</p>
+                            <span class="cute-badge"><i class="fa-solid fa-medal"></i> Ưu tú</span>
+                        </div>
+                    </div>
+
+                    <!-- Station 2: Foreign Trade University -->
+                    <div class="station-node active" data-station="1">
+                        <div class="station-sign">Đại học Ngoại Thương</div>
+                        <div class="station-dot"></div>
+                        <div class="station-card">
+                            <div class="card-arrow"></div>
+                            <span class="station-date">2024 - 2028</span>
+                            <h4>Chuyên ngành Kinh doanh Quốc tế</h4>
+                            <p>Đang theo học tại ngôi trường hàng đầu về Kinh tế - <strong>Đại học Ngoại Thương (FTU)</strong>.</p>
+                            <span class="cute-badge"><i class="fa-solid fa-graduation-cap"></i> FTUer</span>
+                        </div>
+                    </div>
+
+                    <!-- Station 3: IELTS -->
+                    <div class="station-node achieved" data-station="2">
+                        <div class="station-sign">IELTS 7.0</div>
+                        <div class="station-dot"></div>
+                        <div class="station-card">
+                            <div class="card-arrow"></div>
+                            <span class="station-date">Chứng chỉ Anh ngữ</span>
+                            <h4>IELTS Academic 7.0</h4>
+                            <p>Khả năng giao tiếp trôi chảy, đọc hiểu tài liệu chuyên ngành Marketing thế giới hiệu quả.</p>
+                            <span class="cute-badge-blue"><i class="fa-solid fa-star"></i> IELTS 7.0</span>
+                        </div>
+                    </div>
+
+                    <!-- Station 4: HSK -->
+                    <div class="station-node achieved" data-station="3">
+                        <div class="station-sign">HSK 3 & HSKK</div>
+                        <div class="station-dot"></div>
+                        <div class="station-card">
+                            <div class="card-arrow"></div>
+                            <span class="station-date">Chứng chỉ Hoa ngữ</span>
+                            <h4>HSK 3 & HSKK Sơ cấp</h4>
+                            <p>Kỹ năng giao tiếp tiếng Trung cơ bản, sẵn sàng làm việc trong môi trường đa quốc gia.</p>
+                            <span class="cute-badge-red"><i class="fa-solid fa-language"></i> HSK 3</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Work Experience Section -->
+    <section id="experience" class="experience-section">
+        <!-- Film grain overlays to match the Ghibli-Films feel -->
+        <div class="film-overlay"></div>
+        <div class="section-container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="ghibli-icon">📮</span> Kinh Nghiệm Làm Việc</h2>
+                <div class="sketch-line"></div>
+            </div>
+
+            <div class="postcards-gallery">
+                <!-- Postcard 1: Project Founder -->
+                <div class="postcard-wrapper">
+                    <div class="vintage-postcard card-founder">
+                        <div class="postcard-front">
+                            <div class="stamp-wrapper">
+                                <span class="cute-stamp stamp-fire">🔥</span>
+                            </div>
+                            <div class="postcard-title font-handwritten">Hồi Ức Hoa Lửa</div>
+                            <div class="postcard-role">Sáng lập dự án (Project Founder)</div>
+                            <div class="postcard-badge">Dự án cộng đồng</div>
+                            <div class="hover-tip"><i class="fa-solid fa-rotate"></i> Nhấp để lật xem chi tiết</div>
+                        </div>
+                        <div class="postcard-back">
+                            <h4 class="back-title">Sáng lập dự án "Lan Tỏa Lửa Hy Vọng"</h4>
+                            <ul class="experience-bullets">
+                                <li><strong>Hội Ức Hoa Lửa Project:</strong> Thành công lan tỏa các câu chuyện phản chiến hào hùng và tinh thần yêu nước qua các nội dung chạm sâu cảm xúc.</li>
+                                <li><strong>Kết quả:</strong> Đạt mốc hơn <strong>1,000 lượt tương tác</strong> trên các nền tảng mạng xã hội chủ chốt (Facebook & TikTok).</li>
+                                <li>Phát triển tư duy biên tập, sáng tạo hình ảnh và lên chiến dịch nội dung xã hội cuốn hút.</li>
+                            </ul>
+                            <div class="handwritten-sign">Thanh Hà</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Postcard 2: Event Support Staff -->
+                <div class="postcard-wrapper">
+                    <div class="vintage-postcard card-event">
+                        <div class="postcard-front">
+                            <div class="stamp-wrapper">
+                                <span class="cute-stamp stamp-event">🎪</span>
+                            </div>
+                            <div class="postcard-title font-handwritten">THPT Việt Đức</div>
+                            <div class="postcard-role">Hỗ trợ Sự kiện (Event Support Staff)</div>
+                            <div class="postcard-badge">Sự kiện Học đường</div>
+                            <div class="hover-tip"><i class="fa-solid fa-rotate"></i> Nhấp để lật xem chi tiết</div>
+                        </div>
+                        <div class="postcard-back">
+                            <h4 class="back-title">Chuỗi Sự kiện "Happy 26/3 - Happy 18"</h4>
+                            <ul class="experience-bullets">
+                                <li>Đồng hành hỗ trợ set-up sân khấu chuyên nghiệp, hệ thống âm thanh, ánh sáng sống động.</li>
+                                <li>Quản lý hậu cần chu đáo: chuẩn bị nước uống, sắp xếp tài liệu, lắp đặt banner khẩu hiệu.</li>
+                                <li>Rèn luyện khả năng ứng biến nhanh nhạy dưới áp lực và tinh thần làm việc nhóm gắn kết.</li>
+                            </ul>
+                            <div class="handwritten-sign">Thanh Hà</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Postcard 3: Internship -->
+                <div class="postcard-wrapper">
+                    <div class="vintage-postcard card-intern">
+                        <div class="postcard-front">
+                            <div class="stamp-wrapper">
+                                <span class="cute-stamp stamp-ship">📦</span>
+                            </div>
+                            <div class="postcard-title font-handwritten">Sống Thiện Hành Thiện</div>
+                            <div class="postcard-role">Thực tập sinh (Internship)</div>
+                            <div class="postcard-badge">Thực tập 1 Tháng</div>
+                            <div class="hover-tip"><i class="fa-solid fa-rotate"></i> Nhấp để lật xem chi tiết</div>
+                        </div>
+                        <div class="postcard-back">
+                            <h4 class="back-title">Công ty TNHH Sống Thiện Hành Thiện</h4>
+                            <ul class="experience-bullets">
+                                <li><strong>Học hỏi:</strong> Quan sát, tìm hiểu kỹ lưỡng về chuỗi vận hành logistics thực tế trong doanh nghiệp suốt 1 tháng.</li>
+                                <li>Nắm rõ luồng hàng hóa, quy trình xuất nhập kho và cách tối ưu hóa vận chuyển cơ bản.</li>
+                                <li>Mở rộng góc nhìn về chuỗi cung ứng, hỗ trợ liên kết hiệu quả giữa Marketing và phân phối.</li>
+                            </ul>
+                            <div class="handwritten-sign">Thanh Hà</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Skills Section (Bento Box / Magical Cabinet style) -->
+    <section id="skills" class="skills-section">
+        <div class="section-container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="ghibli-icon">🧺</span> Tủ Kỹ Năng Kỳ Diệu</h2>
+                <div class="sketch-line"></div>
+            </div>
+
+            <div class="skills-bento-grid">
+                <!-- Box 1: Office Software (Large Card) -->
+                <div class="bento-card card-office">
+                    <div class="card-wooden-shelf"></div>
+                    <div class="bento-card-content">
+                        <h3 class="bento-title"><i class="fa-solid fa-laptop-code"></i> Tin Học Văn Phòng</h3>
+                        <p class="bento-desc">Thành thạo công cụ văn phòng bổ trợ đắc lực cho công việc phân tích dữ liệu chiến dịch:</p>
+                        
+                        <div class="skill-jars">
+                            <div class="potion-jar-wrapper" data-skill="Excel">
+                                <div class="potion-jar jar-green">
+                                    <div class="jar-cork"></div>
+                                    <div class="jar-liquid"></div>
+                                    <span class="jar-label">Excel</span>
+                                </div>
+                                <div class="jar-tooltip">Phân tích số liệu, lập báo cáo doanh thu & KPIs</div>
+                            </div>
+
+                            <div class="potion-jar-wrapper" data-skill="PowerPoint">
+                                <div class="potion-jar jar-orange">
+                                    <div class="jar-cork"></div>
+                                    <div class="jar-liquid"></div>
+                                    <span class="jar-label">PPT</span>
+                                </div>
+                                <div class="jar-tooltip">Thiết kế slide pitching & ý tưởng sáng tạo</div>
+                            </div>
+
+                            <div class="potion-jar-wrapper" data-skill="Word">
+                                <div class="potion-jar jar-blue">
+                                    <div class="jar-cork"></div>
+                                    <div class="jar-liquid"></div>
+                                    <span class="jar-label">Word</span>
+                                </div>
+                                <div class="jar-tooltip">Soạn thảo văn bản, hợp đồng, tài liệu truyền thông</div>
+                            </div>
+
+                            <div class="potion-jar-wrapper" data-skill="Forms">
+                                <div class="potion-jar jar-purple">
+                                    <div class="jar-cork"></div>
+                                    <div class="jar-liquid"></div>
+                                    <span class="jar-label">Forms</span>
+                                </div>
+                                <div class="jar-tooltip">Thu thập khảo sát phản hồi thị trường khách hàng</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Box 2: Foreign Languages -->
+                <div class="bento-card card-languages">
+                    <div class="card-wooden-shelf"></div>
+                    <div class="bento-card-content">
+                        <h3 class="bento-title"><i class="fa-solid fa-earth-americas"></i> Ngoại Ngữ</h3>
+                        <div class="language-bars">
+                            <div class="lang-item">
+                                <div class="lang-info">
+                                    <span>Tiếng Anh (IELTS 7.0)</span>
+                                    <span class="lang-percentage font-handwritten">85%</span>
+                                </div>
+                                <div class="custom-progress-track">
+                                    <div class="custom-progress-fill fill-english"></div>
+                                </div>
+                            </div>
+
+                            <div class="lang-item">
+                                <div class="lang-info">
+                                    <span>Tiếng Trung (HSK 3)</span>
+                                    <span class="lang-percentage font-handwritten">55%</span>
+                                </div>
+                                <div class="custom-progress-track">
+                                    <div class="custom-progress-fill fill-chinese"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="languages-note font-handwritten">*Sẵn sàng học hỏi thêm ngôn ngữ mới để đáp ứng yêu cầu công việc!</p>
+                    </div>
+                </div>
+
+                <!-- Box 3: Time Management & Soft Skills -->
+                <div class="bento-card card-soft-skills">
+                    <div class="card-wooden-shelf"></div>
+                    <div class="bento-card-content">
+                        <h3 class="bento-title"><i class="fa-solid fa-clock-rotate-left"></i> Quản Lý Thời Gian</h3>
+                        <div class="clock-showcase">
+                            <div class="ghibli-clock">
+                                <div class="clock-face">
+                                    <div class="clock-hand hand-hour"></div>
+                                    <div class="clock-hand hand-minute"></div>
+                                    <div class="clock-center"></div>
+                                </div>
+                            </div>
+                            <div class="clock-details">
+                                <h4>Kỷ luật & Hiệu suất</h4>
+                                <p>Sắp xếp công việc khoa học, phân bổ thời gian hợp lý, cam kết hoàn thành dự án đúng hạn (Deadline-driven).</p>
+                            </div>
+                        </div>
+                        <div class="soft-tags-list">
+                            <span class="soft-tag">Giao tiếp tốt</span>
+                            <span class="soft-tag">Làm việc nhóm</span>
+                            <span class="soft-tag">Thích ứng nhanh</span>
+                            <span class="soft-tag">Sáng tạo đổi mới</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Contact Section (Cozy Mailbox theme) -->
+    <section id="contact" class="contact-section">
+        <div class="section-container">
+            <div class="section-title-wrapper">
+                <h2 class="section-title"><span class="ghibli-icon">📬</span> Gửi Thư Cho Mình Nhé</h2>
+                <div class="sketch-line"></div>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Left column: Letter Form -->
+                <div class="letter-container">
+                    <form class="contact-letter" id="contact-form">
+                        <div class="letter-paper">
+                            <div class="letter-header">
+                                <h3 class="font-handwritten">Thư Gửi Thanh Hà...</h3>
+                                <div class="letter-stamp">📬</div>
+                            </div>
+                            
+                            <div class="letter-inputs">
+                                <div class="form-group">
+                                    <label for="user-name" class="font-handwritten">Tên của bạn:</label>
+                                    <input type="text" id="user-name" placeholder="Nhập tên..." required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="user-email" class="font-handwritten">Email liên hệ:</label>
+                                    <input type="email" id="user-email" placeholder="Nhập email..." required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="user-phone" class="font-handwritten">Số điện thoại (tùy chọn):</label>
+                                    <input type="tel" id="user-phone" placeholder="Nhập số điện thoại...">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="user-message" class="font-handwritten">Lời nhắn gửi:</label>
+                                    <textarea id="user-message" rows="4" placeholder="Nhập lời nhắn ấm áp tại đây..." required></textarea>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="letter-send-btn" id="send-letter-btn">
+                                <span class="btn-text">Gửi Bức Thư Đi <i class="fa-solid fa-paper-plane"></i></span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Letter folding animation element -->
+                    <div class="airplane-animation-wrapper" id="airplane-container">
+                        <div class="folded-paper-airplane" id="paper-airplane">
+                            <svg viewBox="0 0 100 100" class="airplane-svg">
+                                <polygon points="50,15 15,80 50,65 85,80" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+                                <polygon points="50,15 50,65 15,80" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right column: Contact Info Mailbox -->
+                <div class="mailbox-info-column">
+                    <div class="cozy-mailbox">
+                        <div class="mailbox-flag" id="mailbox-flag"></div>
+                        <div class="mailbox-door"></div>
+                        <div class="mailbox-post"></div>
+                    </div>
+
+                    <div class="contact-details-card">
+                        <div class="card-wood-border"></div>
+                        <h3 class="font-handwritten">Thông tin liên lạc</h3>
+                        <div class="info-list">
+                            <a href="mailto:pthanhha2510@gmail.com" class="info-item">
+                                <span class="info-icon icon-red"><i class="fa-solid fa-envelope"></i></span>
+                                <div class="info-text">
+                                    <span>Email</span>
+                                    <strong>pthanhha2510@gmail.com</strong>
+                                </div>
+                            </a>
+
+                            <a href="tel:0983102776" class="info-item">
+                                <span class="info-icon icon-green"><i class="fa-solid fa-phone"></i></span>
+                                <div class="info-text">
+                                    <span>Điện thoại</span>
+                                    <strong>0983102776</strong>
+                                </div>
+                            </a>
+
+                            <div class="info-item">
+                                <span class="info-icon icon-yellow"><i class="fa-solid fa-location-dot"></i></span>
+                                <div class="info-text">
+                                    <span>Nơi sinh sống</span>
+                                    <strong>Hà Nội, Việt Nam</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cute footer illustration -->
+                        <div class="mailbox-flowers">
+                            🌸 🌿 🌷 🌼 🌱 🌻 🍀
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive success popup modal -->
+    <div class="success-modal-overlay" id="success-modal">
+        <div class="success-modal-content">
+            <div class="modal-cute-icon">📬 ✨</div>
+            <h3>Gửi Thư Thành Công!</h3>
+            <p>Bức thư của bạn đã hóa thành máy bay giấy bay thẳng tới hòm thư của Thanh Hà.</p>
+            <p class="font-handwritten text-warm">Mình sẽ hồi âm sớm nhất nhé! Chúc bạn một ngày ngập tràn nắng ấm!</p>
+            <button class="ghibli-btn primary-btn close-modal-btn" id="close-modal-btn">Quay lại</button>
+        </div>
+    </div>
+
+    <!-- Cozy Page Footer -->
+    <footer class="portfolio-footer">
+        <div class="footer-grass-blades"></div>
+        <p class="font-handwritten footer-credits">Made with ❤️ and Studio Ghibli magic for Phạm Thanh Hà © 2026</p>
+    </footer>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
